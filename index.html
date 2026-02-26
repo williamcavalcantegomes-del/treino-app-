@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino UFC App</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0a0a0a;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  background: linear-gradient(90deg,#ff0000,#990000);
+  padding: 15px;
+  margin: 0;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255,0,0,0.5);
+}
+
+button {
+  background: #00ff88;
+  border: none;
+  padding: 10px 15px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: black;
+  cursor: pointer;
+}
+
+input {
+  padding: 8px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: none;
+  width: 80%;
+  text-align: center;
+}
+.progress {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 TREINO UFC MODE</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>Segunda - Peito</h2>
+<input type="checkbox" onclick="check()"> Supino 4x4<br>
+<input type="checkbox" onclick="check()"> Remada 4x4<br>
+<input type="checkbox" onclick="check()"> Desenvolvimento 3x5<br>
+</div>
+
+<div class="card">
+<h2>Controle de Peso</h2>
+<input type="number" id="peso" placeholder="Digite seu peso">
+<button onclick="salvarPeso()">Salvar Peso</button>
+<p id="pesoSalvo"></p>
+</div>
+
+<div class="progress">
+Progresso semanal: <span id="progresso">0</span>%
+</div>
+
+</div>
+
+<script>
+let total = 3;
+
+function check() {
+  let marcados = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  let porcentagem = Math.round((marcados/total)*100);
+  document.getElementById("progresso").innerText = porcentagem;
+}
+
+function salvarPeso() {
+  let peso = document.getElementById("peso").value;
+  localStorage.setItem("peso", peso);
+  document.getElementById("pesoSalvo").innerText = "Peso salvo: " + peso + " kg";
+}
+
+window.onload = function() {
+  let pesoSalvo = localStorage.getItem("peso");
+  if(pesoSalvo){
+    document.getElementById("pesoSalvo").innerText = "Peso salvo: " + pesoSalvo + " kg";
+  }
+}
+</script>
+
+</body>
+</html>
